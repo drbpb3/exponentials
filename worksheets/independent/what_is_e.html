@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+    
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Chapter]: [Sheet Title]</title>
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+        },
+        svg: {
+            fontCache: 'global',
+            scale: 1,
+            minScale: 0.5,
+            mtextInheritFont: false,
+            merrorInheritFont: false,
+            mathmlSpacing: false,
+            skipAttributes: {},
+            exFactor: 0.5,
+            displayAlign: 'center',
+            displayIndent: '0'
+        },
+        startup: {
+            pageReady: () => {
+                return MathJax.startup.defaultPageReady();
+            }
+        },
+        options: {
+            enableMenu: false,
+            renderActions: {
+                addMenu: []
+            }
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <link rel="stylesheet" href="worksheet-styles.css">
+</head>
+<body oncontextmenu="return false;">
+
+<!-- Back link: the chapter's journey page, e.g. /resources/insight-journeys/exponentials -->
+<a href="/resources/insight-journeys/[chapter-slug]" class="back-nav">
+<span class="back-btn">←</span>
+</a>
+
+<div class="container">
+    <!-- Page 1: Welcome -->
+    <div class="page" id="page-1">
+        <div class="welcome-page">
+            <h1>[Sheet Title]</h1>
+            <div class="welcome-content">
+                <p>[One or two sentences introducing the sheet.]</p>
+
+                <p class="welcome-tip">[Optional tip.]</p>
+
+                <p class="welcome-nav">Arrow keys or swipe to turn the page. Hover at the bottom for the page buttons.</p>
+
+                <p class="welcome-author">
+                    <img src="darklogo_circle_small.png" alt="Mathematics InSight Logo" class="welcome-logo">
+                    <span>Dr Brian Brooks<br>
+                    Mathematics InSight</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: intro, exercise, answer, key concept -->
+    <div class="page" id="page-2">
+        <div class="intro">\(e\) is a number. A very special number, to be sure, but just a number none the less. It is absolutely crucial to so many areas of mathematics: there is, for example, little in physics that we would be able to do without knowing about \(e\), and nothing whatsoever in studies of growth, decay, and populations.</div>
+        <div class="intro">
+                    <p>There are many ways to start thinking about \(e\). </p>
+                    <p>We’ll start with an approach to \(e\) that builds most straightforwardly on previous work: via graphs.</p>
+                    <p>Other approaches will come later.</p>
+        </div>
+        
+    </div>
+
+    <!-- Page 3: answer revealed one step at a time (note data-reveal-steps) -->
+    <div class="page" id="page-3" data-reveal-steps>
+        <div class="exercise">
+            <p>Sketch the graph \(y=2^x\).</p>
+            <p>It's just a sketch: no need for any numbers on the axes.</p>
+        </div>
+        <div class="nav-gated">
+            <figure>
+                <img src="what_is_e_images/image1.png" alt="y=2^x" style="max-width:48%">
+            </figure>
+        </div>
+        <div class="exercise">
+            <p>Now draw a straight line through the points where \(x=0\) and \(x=h\) for some positive value of \(h\).</p>
+        </div>
+    </div>
+
+    <!-- Page 4: figure and video, each revealed on its own -->
+    <div class="page" id="page-4">
+        <div class="nav-gated">
+            <figure>
+                <img src="what_is_e_images/image2.png" alt="y=2^x" style="max-width:48%">
+            </figure>
+        </div>
+        <div class="exercise">
+            <p>What is the gradient of the straight line?</p>
+        </div>
+        <div class="answer">
+            <p>\(\text{gradient}=\dfrac{2^h-1}{h}\)</p>
+        </div>
+        <div class="nav-gated">
+            <!-- Videos in a reveal block play when the block appears -->
+            <figure>
+                <video muted playsinline style="max-width:64%">
+                    <source src="what_is_e_images/video1.mp4" type="video/mp4">
+                </video>
+            </figure>
+        </div>
+        <div class="answer">
+            <p>The red line approaches the tangent to the curve at \((0,\,1)\).</p>
+        </div>
+        <div class="exercise">
+            <p>What is the gradient of the red line when \(h=0.00001\)?</p>
+            <p>What is the gradient of the tangent, to five significant figures?</p>
+        </div>
+        <div class="answer">
+            <p>\(\text{gradient}=\displaystyle\lim_{h\to 0}\dfrac{2^h-1}{h}=0.69315\) to \(5\) significant figures when \(h<10^{-4}\).</p>
+        </div>
+    </div>
+    <!-- Page 5: figure and video, each revealed on its own -->
+    <div class="page" id="page-5">
+     <div class="exercise">
+            <p>On a single set of axes, draw the graphs \(y=2^x\) and \(y=3^x\) together with their tangents at \((0,\,1)\).</p>
+        </div>
+    
+        <div class="nav-gated">
+            <figure>
+                <img src="what_is_e_images/image3.png" alt="y=2^x" style="max-width:48%">
+            </figure>
+        </div>
+        <div class="exercise">
+            <p>What is the gradient of the tangent to the graph \(y=3^x\), to \(5\) significant figures?</p>
+        </div>
+        <div class="answer">
+            <p>\(\text{gradient}=\displaystyle\lim_{h\to 0}\dfrac{3^h-1}{h}=1.09861\)</p>
+        </div>
+        
+    </div>
+<!-- Page 5: figure and video, each revealed on its own -->
+    <div class="page" id="page-6">
+        <div class="nav-gated">
+            <figure>
+                <video muted playsinline style="max-width:64%">
+                    <source src="what_is_e_images/video2.mp4" type="video/mp4">
+                </video>
+            </figure>
+        </div>
+        <div class="intro">
+            <p>\(e\) is the number that makes the gradient of the tangent equal to \(1\)</p>
+            
+        </div>
+
+    <div class="exercise">
+        <p>What is \(e\) to \(5\) significant figures?</p>
+    </div>
+    <div class="answer">
+        <p>\(e=2.71828\) to \(5\) significant figures, but in fact \(e\) is irrational, so no decimal is long enough to represent \(e\) with complete accuracy.</p>
+    </div>
+    </div>
+    <!-- Last page: Congratulations -->
+    <div class="page" id="page-7">
+        <div class="welcome-page">
+            <h1>Well done on completing [Sheet Title]!</h1>
+            <div class="welcome-content">
+                <p>[Closing summary.]</p>
+
+                <p class="welcome-author">
+                    <img src="darklogo_circle_small.png" alt="Mathematics InSight Logo" class="welcome-logo">
+                    <span>Dr Brian Brooks<br>
+                    Mathematics InSight</span>
+                </p>
+                <div class="sheet-nav">
+                    <a href="[previous_sheet].html">← [Previous Sheet]</a>
+                    <a href="[next_sheet].html">[Next Sheet] →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="firstBtn" onclick="showPage(1)">&#x25C0;&#x25C0;</button>
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">Previous</button>
+        <span class="page-indicator">
+        Page <input type="number" id="pageInput" value="1" min="1" max="5" onchange="goToPage(this.value)"> of 5
+        </span>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next</button>
+        <button class="nav-btn" id="lastBtn" onclick="showPage(totalPages)">&#x25B6;&#x25B6;</button>
+    </div>
+
+    <script src="navigation.js"></script>
+    <script src="reveal.js"></script>
+
+</body>
+</html>

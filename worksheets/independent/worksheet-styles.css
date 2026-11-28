@@ -1,0 +1,816 @@
+/* Insight Mathematics Worksheet Styles */
+/* Shared styles for all worksheets.
+   MASTER COPY lives in static/shared/ - edit it there, then run `npm run sync:worksheets`. */
+
+:root {
+    --primary: #2c3e50;
+    --accent: #2d5a27;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+    scroll-padding-bottom: 80px;
+}
+
+body {
+    font-family: Georgia, serif;
+    font-size: 1.2em;
+    line-height: 1.8;
+    color: #333;
+    background: #fafafa;
+    margin: 0;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.container { 
+    max-width: 800px; 
+    margin: 0 auto; 
+    padding: 20px; 
+}
+
+.welcome-page {
+    background: white;
+    color: #2c3e50;
+    padding: 30px 30px;
+    text-align: left;
+    border-radius: 8px;
+    border: 2px solid #2d5a27;
+    margin-top: 10px;
+    position: relative;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.welcome-page h1 {
+    font-size: 2em;
+    margin: 0 0 20px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.welcome-page h2 {
+    font-size: 1.3em;
+    margin: 20px 0 10px;
+    color: #2c3e50;
+    border: none;
+    padding: 0;
+}
+
+.welcome-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.welcome-content p {
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+.navigation-box {
+    background: #f4f9f4;
+    padding: 15px 25px;
+    border-radius: 5px;
+    border-left: 4px solid #2d5a27;
+    margin: 15px 0;
+}
+
+.navigation-box h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.welcome-content .navigation-box ul {
+    margin: 0;
+    padding: 0 0 0 20px;
+    background: transparent;
+}
+
+.welcome-content ul {
+    background: transparent;
+    padding: 15px 25px 15px 40px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.welcome-content li {
+    margin: 8px 0;
+    line-height: 1.5;
+    font-size: 0.95em;
+}
+
+.welcome-tip {
+    background: #f4f9f4;
+    padding: 12px 15px;
+    border-radius: 5px;
+    border-left: 4px solid #2d5a27;
+    margin: 15px 0;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.welcome-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    font-size: 1em;
+    line-height: 1.6;
+    text-align: right;
+}
+
+.welcome-logo {
+    width: 50px;
+    height: 50px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .welcome-page {
+        padding: 20px 20px;
+        margin-top: 5px;
+    }
+
+    .welcome-page h1 {
+        font-size: 1.6em;
+        margin-bottom: 15px;
+    }
+
+    .welcome-page h2 {
+        font-size: 1.1em;
+    }
+
+    .welcome-content p {
+        font-size: 0.95em;
+    }
+
+    .welcome-content li {
+        font-size: 0.9em;
+        margin: 6px 0;
+    }
+
+    .welcome-logo {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+.title-page {
+    background: linear-gradient(135deg, var(--primary), #1a252f);
+    color: white;
+    padding: 80px 40px;
+    text-align: center;
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+.title-page h1 { 
+    font-size: 2.5em; 
+    margin: 0 0 10px; 
+    font-weight: normal; 
+}
+
+.title-page .subtitle { 
+    font-size: 1.8em; 
+    opacity: 0.9; 
+}
+
+.title-page .author {
+    text-align: right; 
+    margin-top: 30px; 
+    opacity: 0.8; 
+    font-size: 1.2em
+}
+
+.title-page a { 
+    color: #87ceeb; 
+}
+
+h2.chapter { 
+    font-size: 1.8em; 
+    color: var(--primary); 
+    margin: 50px 0 20px; 
+    padding-bottom: 10px; 
+    border-bottom: 3px solid var(--accent); 
+}
+
+h3.section { 
+    font-size: 1.4em; 
+    color: var(--primary); 
+    margin: 40px 0 15px; 
+    font-style: normal; 
+}
+
+h2 { 
+    font-size: 1.8em; 
+    color: var(--primary); 
+    margin: 50px 0 20px; 
+    padding-bottom: 10px; 
+    border-bottom: 3px solid var(--accent); 
+}
+
+h3 { 
+    font-size: 1.4em; 
+    color: var(--primary); 
+    margin: 40px 0 15px; 
+}
+
+p { 
+    margin: 15px 0; 
+}
+
+p.small {
+    line-height: 0.7;
+}
+
+.intro {
+    font-style: normal;
+    color: #555;
+    background: #f5f5f5;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 4px solid #2d5a27;
+    margin: 20px 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+.key-concept {
+    background: linear-gradient(135deg, #e8f4e8, #d1ecd1);
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin: 25px 0;
+    border: 4px solid #2d5a27;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+.exercise {
+    background: #fff9e6;
+    padding: 15px 20px;
+    border-radius: 5px;
+    margin: 20px 0;
+    border-left: 4px solid #2d5a27;
+}
+
+.answer {
+    background: #f4f9f4;
+    padding: 12px 20px;
+    border-radius: 5px;
+    margin: 15px 0;
+    border-left: 4px solid #2d5a27;
+    overflow-x: auto;
+}
+
+.teacher-note { 
+    display: none; 
+    background: #e8f0ff; 
+    padding: 15px 20px; 
+    border-radius: 5px; 
+    margin: 20px 0; 
+    border-left: 4px solid #0066cc; 
+    color: #0066cc; 
+}
+
+.math-block { 
+    text-align: center; 
+    margin: 20px 0; 
+    padding: 15px; 
+    font-size: 1.1em; 
+}
+
+figure { 
+    margin: 30px 0; 
+    text-align: center; 
+}
+
+figure img {
+    max-width: 85%;
+    height: auto;
+    border-radius: 10px;
+    border: 4px solid #2d5a27;
+    padding: 10px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+figure video {
+    max-width: 72%;
+    height: auto;
+    border-radius: 10px;
+    border: 4px solid #2d5a27;
+    padding: 10px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+footer { 
+    text-align: center; 
+    padding: 40px 20px; 
+    margin-top: 60px; 
+    background: var(--primary); 
+    color: white; 
+}
+
+footer a { 
+    color: #87ceeb; 
+}
+
+/* Reader-specific styles */
+.page {
+    display: none;
+    min-height: 60vh;
+    padding-bottom: 100px;
+}
+
+.page.active {
+    display: block;
+}
+
+.navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, var(--primary), #1a252f);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.navigation.visible {
+    transform: translateY(0);
+}
+
+.nav-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: Georgia, serif;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: #1e3d1a;
+    transform: translateY(-2px);
+}
+
+.nav-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.page-indicator {
+    color: white;
+    font-size: 1.1em;
+    min-width: 150px;
+    text-align: center;
+}
+
+#pageInput {
+    width: 50px;
+    padding: 5px;
+    font-size: 1em;
+    font-family: Georgia, serif;
+    text-align: center;
+    border: none;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.9);
+    color: #333;
+}
+
+#pageInput:focus {
+    outline: 2px solid var(--accent);
+}
+
+#pageInput::-webkit-outer-spin-button,
+#pageInput::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#pageInput {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+}
+
+.answer-options {
+    margin: 20px 0;
+    padding-left: 40px;
+}
+
+.answer-options p {
+    margin: 10px 0;
+}
+
+.correct-answer {
+    color: #2a7a2a;
+    font-weight: bold;
+}
+
+.two-column {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    gap: 20px;
+}
+
+.two-column figure {
+    flex: 1;
+    margin: 0;
+}
+
+.two-column figure img {
+    max-width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+td {
+    padding: 12px 10px;
+    vertical-align: middle;
+}
+
+tr:nth-child(even) {
+    background: #f5f5f5;
+}
+
+.toc-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    padding: 10px 0;
+    border-bottom: 1px dotted #ccc;
+}
+
+.toc-item .topic {
+    flex: 1;
+}
+
+.toc-item .description {
+    text-align: right;
+    color: #666;
+    font-style: normal;
+}
+
+.toc-highlight {
+    font-weight: bold;
+    background: #fff9e6;
+    border-radius: 5px;
+    border-bottom: none;
+}
+
+.math-table {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.math-table td {
+    padding: 8px 20px;
+    text-align: center;
+}
+
+.math-table tr:nth-child(even) {
+    background: transparent;
+}
+
+ul {
+    margin: 15px 0;
+    padding-left: 25px;
+}
+
+li {
+    margin: 8px 0;
+}
+
+/* Side navigation arrows for touch devices */
+.side-nav-prev,
+.side-nav-next {
+    display: none;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 72px;
+    background: transparent;
+    color: rgba(44, 62, 80, 0.4);
+    border: none;
+    font-size: 2em;
+    cursor: pointer;
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.side-nav-prev {
+    left: 0;
+}
+
+.side-nav-next {
+    right: 0;
+}
+
+/* Side arrows are no longer shown on touch devices: swipe or tap the nav prompt instead
+   (the side "next" arrow also skipped step-by-step reveals) */
+.touch-device .side-nav-prev,
+.touch-device .side-nav-next {
+    display: none;
+}
+
+.side-nav-prev:disabled,
+.side-nav-next:disabled {
+    opacity: 0.12;
+}
+
+.side-nav-prev:active:not(:disabled),
+.side-nav-next:active:not(:disabled) {
+    color: rgba(44, 62, 80, 0.8);
+}
+
+/* Mobile nav bar: lighter background, hide prev/next (side arrows cover those) */
+.touch-device .navigation {
+    background: rgba(44, 62, 80, 0.75);
+}
+
+.touch-device #prevBtn,
+.touch-device #nextBtn {
+    display: none;
+}
+
+/* First/last buttons transparent on mobile so emoji box blends into nav bar */
+.touch-device #firstBtn,
+.touch-device #lastBtn {
+    background: transparent;
+}
+
+/* Scroll-down indicator for touch devices */
+@keyframes bounce-down {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+}
+
+.scroll-down-indicator {
+    display: none;
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(44, 62, 80, 0.35);
+    font-size: 1.8em;
+    z-index: 998;
+    pointer-events: none;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+    animation: bounce-down 1.6s ease-in-out infinite;
+}
+
+.touch-device .scroll-down-indicator {
+    display: block;
+}
+
+.touch-device .scroll-down-indicator.hidden {
+    display: none;
+}
+
+/* Back button */
+.back-nav {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1001;
+}
+
+a.back-nav,
+a.back-nav:link,
+a.back-nav:visited,
+a.back-nav:hover,
+a.back-nav:focus,
+a.back-nav:active {
+    text-decoration: none;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(44, 62, 80, 0.85);
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.2em;
+    box-shadow: none;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+    background: rgba(44, 62, 80, 1);
+    transform: scale(1.05);
+}
+
+/* Sheet-to-sheet navigation on final pages */
+.sheet-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #c8e6c9;
+}
+
+.sheet-nav a {
+    color: #2d5a27;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.35rem 0.8rem;
+    border: 1.5px solid #2d5a27;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sheet-nav a:hover {
+    background: #2d5a27;
+    color: white;
+}
+
+/* Typewriter continuation prompt */
+.typewriter-prompt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #2d5a27;
+    font-style: normal;
+    margin: 20px 0;
+    padding: 8px;
+    cursor: pointer;
+    user-select: none;
+    animation: typewriter-pulse 1.4s ease-in-out infinite;
+}
+
+.typewriter-prompt img {
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+@keyframes typewriter-pulse {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+}
+
+/* Matrix row styling for inverse functions worksheet */
+.matrix-row {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.matrix-row.exercise,
+.matrix-row.answer {
+    padding: 15px 20px;
+}
+
+#audio-enable-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: transparent;
+    color: #2c3e50 !important;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s;
+}
+#audio-enable-btn:hover {
+    background: #f4f9f4;
+}
+#audio-enable-btn.audio-on {
+    background: #f4f9f4;
+}
+
+.page-hidden { display: none; }
+
+/* Allow wide display-math equations to scroll horizontally rather than overflow */
+mjx-container[display="true"] {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* ── aligned equation grid ── */
+.aligned-eq-block {
+    display: grid;
+    grid-template-columns: max-content max-content max-content;
+    column-gap: 0.3em;
+    row-gap: 0;
+    margin: 1em auto;
+    align-items: center;
+    overflow-x: auto;
+}
+.aligned-eq-block .step { display: contents; }
+/* Keep hidden steps' cells in layout (not display:none) so their width still
+   counts toward the grid's max-content column sizing — this establishes the
+   block's final width from page load instead of widening (and re-centering
+   any full-width lines above it) each time a wider step is later revealed.
+   Height and the row-gap they'd otherwise reserve are collapsed instead, via
+   margin-top applied only to visible rows, so hidden future steps don't leave
+   blank vertical space either. */
+.aligned-eq-block .step.step-hidden > * {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    margin-top: 0;
+}
+.aligned-eq-block .step:not(.step-hidden) > * {
+    margin-top: 1.5em;
+}
+.aligned-eq-block .step.div-revealed > * { animation: divReveal 0.35s ease; }
+.aligned-eq-block .aeq-lhs { text-align: right; }
+.aligned-eq-block .aeq-op  { white-space: nowrap; padding: 0 0.15em; }
+.aligned-eq-block .aeq-rhs { text-align: left; }
+.aligned-eq-block .aeq-full { grid-column: 1 / -1; text-align: center; }
+
+/* ── nav prompt (pulsing logo + arrow) ── */
+.nav-prompt {
+    position: fixed;
+    right: max(20px, calc((100vw - 1200px) / 2 + 20px));
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 997;
+    animation: navPromptPulse 2s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+.nav-prompt__logo {
+    width: 34px;
+    height: 34px;
+    display: block;
+}
+.nav-prompt__arrow {
+    font-size: 1.4em;
+    line-height: 1;
+    color: var(--accent);
+}
+@keyframes navPromptPulse {
+    0%, 100% { opacity: 0.1; }
+    50%       { opacity: 0.9; }
+}
+
+/* ── nav-reveal system ── */
+.div-hidden { display: none; }
+.step-hidden { visibility: hidden; height: 0; overflow: hidden; }
+.nav-gated { display: contents; }
+.nav-gated.div-hidden { display: none; }
+@keyframes divReveal {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+.div-revealed { animation: divReveal 0.35s ease; }
+
+.welcome-nav {
+    font-size: 0.8em;
+    color: #888;
+    text-align: center;
+    margin: 10px 0 0;
+}
