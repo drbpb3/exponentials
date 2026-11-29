@@ -146,7 +146,7 @@
         </div>
         
     </div>
-<!-- Page 5: figure and video, each revealed on its own -->
+<!-- Page 6: figure and video, each revealed on its own -->
     <div class="page" id="page-6">
         <div class="nav-gated">
             <figure>
@@ -163,12 +163,60 @@
     <div class="exercise">
         <p>What is \(e\) to \(5\) significant figures?</p>
     </div>
-    <div class="answer">
-        <p>\(e=2.71828\) to \(5\) significant figures, but in fact \(e\) is irrational, so no decimal is long enough to represent \(e\) with complete accuracy.</p>
+    <div class="nav-gated">
+            <figure>
+                <video muted playsinline style="max-width:64%">
+                    <source src="what_is_e_images/video2.mp4" type="video/mp4">
+                </video>
+            </figure>
+        </div>
     </div>
+    <!-- Page 7 -->
+    <div class="page" id="page-7" data-reveal-steps>
+        <div class="exercise">
+            <p>Draw the graph \[v=\left(1+\frac{1}{u}\right)^u\] for positive values of \(u\).</p>
+        </div>
+    <div class="nav-gated">
+            <figure>
+                <img src="what_is_e_images/image4.png" alt="u, v graph" style="max-width:72%">
+            </figure>
+        </div>
+        <div class="exercise">
+            <p>Use large values of \(u\) to find
+            </p>
+            \[\lim_{u\to\infty}\left(1+\frac{1}{u}\right)^u\]
+            <p>Explain what you have found.</p>
+        </div>
+        <div class="answer">
+            <div class="aligned-eq-block">
+                <span class="aeq-lhs"></span><span class="aeq-op"></span><span class="aeq-rhs">\(\displaystyle \lim_{h\to 0}\frac{e^h-1}{h}=1\)</span>
+                <div class="step"><span class="aeq-lhs"></span><span class="aeq-op">\(\implies\)</span><span class="aeq-rhs">\(\displaystyle e^h\approx 1+h\quad \text{ for small values of }h\)</span></div>
+                <div class="step"><span class="aeq-lhs"></span><span class="aeq-op">\(\implies\)</span><span class="aeq-rhs">\(\displaystyle e\approx (1+h)^\frac{1}{h}\quad \text{ for small values of }h\)</span></div>
+                <div class="step"><span class="aeq-lhs"></span><span class="aeq-op">\(\implies\)</span><span class="aeq-rhs">\(\displaystyle e=\lim_{h\to 0} (1+h)^\frac{1}{h}\)</span></div>
+                <div class="step"><span class="aeq-lhs"></span><span class="aeq-op">\(\implies\)</span><span class="aeq-rhs">\(\displaystyle e=\lim_{n\to \infty} \left(1+\frac{1}{n}\right)^n\quad \text{by putting }n=\frac{1}{h}\)</span></div>
+            </div>
+        </div>
     </div>
+    <!-- Page 8: figure and video, each revealed on its own -->
+    <div class="page" id="page-8">
+        
+        <div class="exercise">
+            <p>Calculate 
+        \[\frac{1}{0!}+\frac{1}{1!}+\frac{1}{2!}+\dots \frac{1}{n!}\]
+        for values of \(n\) from \(1\) to \(8\)</p>
+        </div>
+    </div>
+
+    <!-- Page 9 -->
+    <div class="page extension" id="page-9">
+        <div class="intro">
+            <p>The next few pages (pink background) need a knowledge of the binomial theorem, which you may not have yet. Miss them out if not.</p>
+        </div>
+    </div>
+
+        
     <!-- Last page: Congratulations -->
-    <div class="page" id="page-7">
+    <div class="page" id="page-10">
         <div class="welcome-page">
             <h1>Well done on completing [Sheet Title]!</h1>
             <div class="welcome-content">
