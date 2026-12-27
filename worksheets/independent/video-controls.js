@@ -8,6 +8,8 @@
 //    (data-playback-rate, data-fast-until and so on): the button doubles that.
 //    Safari only plays smoothly up to 2× in all, so a video the page already plays
 //    faster than 1× can jump about at double that in Safari.
+//    data-speed-top="0.17" on a video: put its button that far down the picture (a fraction
+//    of its height) instead of in the corner, to keep labels in the film's top-right corner clear.
 //
 // 2. Timing
 //    Timed pauses and reveals listen for 'timeupdate', which the browser sends only about
@@ -119,7 +121,8 @@
         // On phones the Next icon sits in the screen's top-right corner, so the button
         // goes to the picture's bottom-right corner instead, out of its way
         const phone = document.body.classList.contains('touch-device') && window.matchMedia('(max-width: 600px)').matches;
-        t.btn.style.top = (phone ? p.y + p.h - 8 - (t.btn.offsetHeight || 26) : p.y + 8) + 'px';
+        const topFrac = parseFloat(v.dataset.speedTop);
+        t.btn.style.top = (phone ? p.y + p.h - 8 - (t.btn.offsetHeight || 26) : p.y + (topFrac > 0 ? p.h * topFrac : 8)) + 'px';
         if (t.logo) {
             t.logo.style.zIndex = z;
             if (t.logo.classList.contains('video-logo-cover')) {
