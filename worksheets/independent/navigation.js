@@ -573,6 +573,88 @@ if (nav) {
     });
 }());
 
+// Phones and small tablets: an equation that is wider than its box is scaled down to fit
+// (to no less than 60%) rather than being cut off or scrolling sideways. This covers the
+// aligned equation blocks and ordinary display equations. It runs when MathJax has
+// finished, whenever something is revealed or a page changes, and when the screen turns.
+(function () {
+    var MAX_SCREEN = 768, MIN_SCALE = 0.6, STACK_BELOW = 0.85;
+    // A working-block (lines aligned with phantoms) is scaled as one, so the lines stay aligned.
+    var SELECTOR = '.aligned-eq-block, .working-block, mjx-container[display="true"]';
+
+    function contentWidth(el) {
+        var left = Infinity, right = -Infinity;
+        el.querySelectorAll('svg').forEach(function (s) {
+            var r = s.getBoundingClientRect();
+            if (r.width === 0) return;
+            if (r.left < left) left = r.left;
+            if (r.right > right) right = r.right;
+        });
+        return right > left ? right - left : 0;
+    }
+
+    function fitOne(el, narrow) {
+        if (el.offsetParent === null) return;              // not on screen just now
+        if (el.dataset.fitBase === undefined) el.dataset.fitBase = el.style.fontSize || '';
+        el.style.fontSize = el.dataset.fitBase;
+        var isBlock = el.classList.contains('aligned-eq-block');
+        if (isBlock) el.classList.remove('aeq-stacked');
+        if (!narrow) return;
+        if (!isBlock && el.parentElement.closest('.aligned-eq-block, .working-block')) return;
+        var scale = scaleNeeded(el);
+        // An aligned block that would have to shrink a lot is laid out in two columns
+        // instead: each left-hand side on a line of its own, the = lines beneath it.
+        if (isBlock && scale < STACK_BELOW) {
+            markEmptyLhs(el);
+            el.classList.add('aeq-stacked');
+            var stacked = scaleNeeded(el);
+            if (stacked > scale) scale = stacked;
+            else el.classList.remove('aeq-stacked');
+        }
+        if (scale >= 1) return;
+        el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * Math.max(MIN_SCALE, scale)) + 'px';
+    }
+
+    function scaleNeeded(el) {
+        // a working-block is only as wide as its lines, so measure the room around it
+        var box = el.classList.contains('working-block') ? el.parentElement : el;
+        var cs = getComputedStyle(box);
+        var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var need = contentWidth(el);
+        if (!avail || !need || need <= avail + 1) return 1;
+        return (avail / need) * 0.98;
+    }
+
+    function markEmptyLhs(el) {
+        el.querySelectorAll('.aeq-lhs').forEach(function (s) {
+            s.classList.toggle('aeq-lhs-empty', s.textContent.trim() === '');
+        });
+    }
+
+    var queued = false;
+    function fitAll() {
+        queued = false;
+        var narrow = window.innerWidth <= MAX_SCREEN;
+        document.querySelectorAll(SELECTOR).forEach(function (el) { fitOne(el, narrow); });
+    }
+    function queue() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(fitAll);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+            MathJax.startup.promise.then(queue);
+        }
+        window.addEventListener('load', queue);
+        window.addEventListener('resize', queue);
+        new MutationObserver(queue).observe(document.body, {
+            subtree: true, childList: true, attributes: true, attributeFilter: ['class']
+        });
+    });
+}());
+
 // Disable keyboard shortcuts for saving/printing
 document.addEventListener('keydown', function(e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'p')) {

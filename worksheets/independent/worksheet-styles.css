@@ -772,6 +772,11 @@ mjx-container[display="true"] {
 .aligned-eq-block .aeq-op  { white-space: nowrap; padding: 0 0.15em; }
 .aligned-eq-block .aeq-rhs { text-align: left; }
 .aligned-eq-block .aeq-full { grid-column: 1 / -1; text-align: center; }
+/* Phones: navigation.js adds aeq-stacked to a block too wide for the screen.
+   Each left-hand side then takes a line of its own and the = lines sit beneath it. */
+.aligned-eq-block.aeq-stacked { grid-template-columns: max-content max-content; }
+.aligned-eq-block.aeq-stacked .aeq-lhs { grid-column: 1 / -1; text-align: left; margin-bottom: 0.5em; }
+.aligned-eq-block.aeq-stacked .aeq-lhs.aeq-lhs-empty { display: none; }
 
 /* ── nav prompt (pulsing logo + arrow) ── */
 .nav-prompt {
